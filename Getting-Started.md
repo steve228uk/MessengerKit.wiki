@@ -207,6 +207,73 @@ extension ViewController: MSGDataSource {
 }
 ```
 
+## Handling Actions
+
+It's likely you'll need to override a few methods on `MSGMessengerViewController` to handle some actions but there is also a delegate (`MSGDelegate`) with some extra methods you may find helpful.
+
+### Override Methods
+
+There are three methods you may wish to override in in the view controller that are useful for handling new message insertion.
+
+```swift
+func inputViewPrimaryActionTriggered(inputView: MSGInputView)
+```
+
+This method is called when the `MSGInputView` primary action has been triggered (by default this is when a user taps the send button). You can get the new message sent from `inputView.message` and handle it as required.
+
+There are also two helper methods that can be used to insert messages into the controller. By default these create a new section per message sent so you may wish to override this to adapt the functionality. The following checks the sender of the messages in the last section and inserts the message there instead if it matches the current sender.
+
+```swift
+override func insert(_ message: MSGMessage) {
+        
+    collectionView.performBatchUpdates({
+        if let lastSection = self.messages.last, let lastMessage = lastSection.last, lastMessage.user.displayName == message.user.displayName {
+            self.messages[self.messages.count - 1].append(message)
+            
+            let sectionIndex = self.messages.count - 1
+            let itemIndex = self.messages[sectionIndex].count - 1
+            self.collectionView.insertItems(at: [IndexPath(item: itemIndex, section: sectionIndex)])
+            
+        } else {
+            self.messages.append([message])
+            let sectionIndex = self.messages.count - 1
+            self.collectionView.insertSections([sectionIndex])
+        }
+    }, completion: { (_) in
+        self.collectionView.scrollToBottom(animated: true)
+        self.collectionView.layoutTypingLabelIfNeeded()
+    })
+    
+}
+
+override func insert(_ messages: [MSGMessage], callback: (() -> Void)? = nil) {
+    
+    collectionView.performBatchUpdates({
+        for message in messages {
+            if let lastSection = self.messages.last, let lastMessage = lastSection.last, lastMessage.user.displayName == message.user.displayName {
+                self.messages[self.messages.count - 1].append(message)
+                
+                let sectionIndex = self.messages.count - 1
+                let itemIndex = self.messages[sectionIndex].count - 1
+                self.collectionView.insertItems(at: [IndexPath(item: itemIndex, section: sectionIndex)])
+                
+            } else {
+                self.messages.append([message])
+                let sectionIndex = self.messages.count - 1
+                self.collectionView.insertSections([sectionIndex])
+            }
+        }
+    }, completion: { (_) in
+        self.collectionView.scrollToBottom(animated: false)
+        self.collectionView.layoutTypingLabelIfNeeded()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            callback?()
+        }
+    })
+    
+}
+```
+
 ## What Next?
 
 Check out the following docs for more on customising MessengerKit:
