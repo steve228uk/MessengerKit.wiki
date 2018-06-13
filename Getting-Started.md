@@ -1,5 +1,7 @@
 At the core of MessengerKit is `MSGMessengerViewController`. This should be subclassed within your app and used as the base for your app's messenger.
 
+## `MSGMessengerViewController`
+
 Let's take a quick look at the most basic usage of `MSGMessengerViewController`
 
 ```swift
@@ -67,7 +69,91 @@ extension ViewController: MSGDataSource {
 
 This will produce a messenger that looks something like this:
 
-<img src="https://github.com/steve228uk/MessengerKit/blob/master/readme-resources/screenshots/default.png" alt="Default MSGMessengerViewController" style="max-height: 150px">
+<img src="https://github.com/steve228uk/MessengerKit/blob/master/readme-resources/screenshots/default.png" alt="Default MSGMessengerViewController" height="400">
 
+There's a lot to break down here so let's take a look at some of the components here separately.
+
+## `MSGMessage`
+
+We'll go over this a little more in the next section but it's important to understand the structure of a message before we continue.
+
+Every message in MessengerKit is represented by the `MSGMessage` model. This class takes a few properties to provide the relevant information to the `MSGMessengerViewController`.
+
+Here's the source of the model.
+
+```swift
+/// Represents a message within MessengerKit.
+public class MSGMessage: NSObject{
+    
+    /// A unique identifier for the message.
+    /// This is used to cache bubble sizes for the messenger.
+    public let id: Int
+    
+    /// The body of the message.
+    public let body: MSGMessageBody
+    
+    /// The user that sent the message.
+    public let user: MSGUser
+    
+    /// The time that the message was sent.
+    public let sentAt: Date
+    
+    public init(id: Int, body: MSGMessageBody, user: MSGUser, sentAt: Date) {
+        self.id = id
+        self.body = body
+        self.user = user
+        self.sentAt = sentAt
+    }
+    
+}
+```
+
+Some of these properties like `id` and `sentAt` are explained by the comments but let's go over `user` and `body` in a little more detail.
+
+You'll notice that `user` is an `MSGUser`. MessengerKit doesn't impose its own user models onto you but instead allows you to bring your own. However, you do need to ensure your user models comply with the `MSGUser` protocol which includes some sensible parameters required by MessengerKit.
+
+```swift
+/// Objects representing a user within MessengerKit
+/// Must conform to this protocol.
+public protocol MSGUser {
+    
+    /// The name that will be displayed on the cell
+    var displayName: String { get }
+    
+    /// The avatar for the user.
+    /// This is optional as an `avatarUrl` can be provided instead.
+    var avatar: UIImage? { get set }
+    
+    /// The URL for an avatar.
+    /// This is optional as an `avatar` can be provided instead.
+    var avatarUrl: URL? { get set }
+    
+    /// Whether this user is the one sending messages.
+    /// This is used to determine which bubble is rendered.
+    var isSender: Bool { get }
+    
+}
+```
+
+The `body` is an `MSGMessageBody` which is an enum. This is because a message can currently be one of four types:
+
+- `text(String)`
+- `emoji(String)`
+- `image(UIImage)`
+- `video(String, UIImage)`
+
+Each of these types are rendered in their own way using separate cells so it's important to select the right case for the message you wish to display. 
+
+Finally, here's how you would construct an `MSGMessage`.
+
+```swift
+MSGMessage(id: 1, body: .text("Yeah sure, gimme 5"), user: steve, sentAt: Date())
+```
+
+## `MSGDataSource`
+
+To provide messages to the view controller you'll need to take advantage of the `MSGDataSource` protocol. If you've used a `UICollectionView` before then you'll feel right at home here.
+
+---
 
 > If you haven't already, check out the [example project](https://github.com/steve228uk/MessengerKit/tree/master/Messenger) that demonstates the default usage of MessengerKit.
