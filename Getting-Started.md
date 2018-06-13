@@ -274,6 +274,48 @@ override func insert(_ messages: [MSGMessage], callback: (() -> Void)? = nil) {
 }
 ```
 
+### `MSGDelegate`
+
+The `MSGDelegate` protocol contains a number of methods you can take advantage of. To use it assign a class that conforms to `MSGDelegate` to the `delegate` property on your `MSGViewController`
+
+```swift
+extension ViewController: MSGDelegate {
+    
+    /// Called when a link is tapped in a message
+    func linkTapped(url: URL) {
+        print("Link tapped:", url)
+    }
+    
+    /// Called when an avatar is tapped
+    func avatarTapped(for user: MSGUser) {
+        print("Avatar tapped:", user)
+    }
+    
+    /// Called when a message is tapped
+    func tapReceived(for message: MSGMessage) {
+        print("Tapped: ", message)
+    }
+    
+    /// Called when a message is long pressed
+    func longPressReceieved(for message: MSGMessage) {
+        print("Long press:", message)
+    }
+    
+    /// When a link is tapped MessengerKit will first ask if
+    /// `SFSafariViewController` should be presented.
+    func shouldDisplaySafari(for url: URL) -> Bool {
+        return true
+    }
+    
+    /// Should a link not be of the http scheme this method
+    /// will be called i.e. mail, tel etc.
+    func shouldOpen(url: URL) -> Bool {
+        return true
+    }
+    
+}
+```
+
 ## What Next?
 
 Check out the following docs for more on customising MessengerKit:
