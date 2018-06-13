@@ -154,6 +154,59 @@ MSGMessage(id: 1, body: .text("Yeah sure, gimme 5"), user: steve, sentAt: Date()
 
 To provide messages to the view controller you'll need to take advantage of the `MSGDataSource` protocol. If you've used a `UICollectionView` before then you'll feel right at home here.
 
+You may have noticed the format of our messages array isn't flat.
+
+```swift
+lazy var messages: [[MSGMessage]] = {
+    return [
+        [
+            MSGMessage(id: 1, body: .emoji("🐙💦🔫"), user: tim, sentAt: Date()),
+        ],
+        [
+            MSGMessage(id: 2, body: .text("Yeah sure, gimme 5"), user: steve, sentAt: Date()),
+            MSGMessage(id: 3, body: .text("Okay ready when you are"), user: steve, sentAt: Date())
+        ]
+    ]
+}()
+```
+
+This is because messages are arranged into sections with each section having its own header and footer (style permitting). It's up to you how you wish to arrange your sections but splitting sections into groups of messages sent by a user at a given time seems to work well.
+
+The breakdown of a section looks a little like this:
+
+![Section Construction](https://github.com/steve228uk/MessengerKit/blob/master/readme-resources/screenshots/section.png)
+
+Now that we know this we can look at what each of the `MSGDelegate` methods provide.
+
+```swift
+extension ViewController: MSGDataSource {
+    
+    /// Provides the number of sections with the current chat
+    func numberOfSections() -> Int { }
+    
+    /// Provides the number of messages within the current section
+    func numberOfMessages(in section: Int) -> Int { }
+    
+    /// Provides the message for the requested IndexPath
+    func message(for indexPath: IndexPath) -> MSGMessage {
+        return messages[indexPath.section][indexPath.item]
+    }
+    
+    /// Provides the text that should be displayed in the footer title.
+    /// Note: Not all styles include a footer.
+    func footerTitle(for section: Int) -> String? {
+        return "Just now"
+    }
+
+    /// Provides the text that should be displayed in the header title.
+    /// Note: Not all styles include a header.    
+    func headerTitle(for section: Int) -> String? {
+        return messages[section].first?.user.displayName
+    }
+
+}
+```
+
 ---
 
 > If you haven't already, check out the [example project](https://github.com/steve228uk/MessengerKit/tree/master/Messenger) that demonstates the default usage of MessengerKit.
