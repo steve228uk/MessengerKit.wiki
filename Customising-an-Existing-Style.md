@@ -82,3 +82,6 @@ override var style: MSGMessengerStyle {
 
 Here we've opted to use the built-in `iMessage` style and customised some of its settings. By setting the `headerHeight` or `footerHeight` to `0` it's completely hidden. Here's a look at what changing these properties has done to our view.
 
+<img src="https://github.com/steve228uk/MessengerKit/blob/master/readme-resources/screenshots/styled.jpg" alt="Custom styled MSGMessengerViewController" height="400">
+
+You may have also noticed that the send button has changed from the default blue to red. This is not done view the `MSGMessengerStyle` customisation but instead takes on the `tintColor` property that is set on `MSGMessengerViewController`. This can be set either manually in code or in interface builder as the property is an `@IBInspectable`.
