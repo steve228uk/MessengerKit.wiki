@@ -207,6 +207,12 @@ extension ViewController: MSGDataSource {
 }
 ```
 
+## Customising MessengerKit
+
+There are two ways of customising MessengerKit. You can either use one of the built-in themes and tweak the available properties to suit your needs or you can roll your own theme entirely.
+
+### Built-in Themes
+
 ---
 
 > If you haven't already, check out the [example project](https://github.com/steve228uk/MessengerKit/tree/master/Messenger) that demonstates the default usage of MessengerKit.
