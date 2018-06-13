@@ -320,8 +320,8 @@ extension ViewController: MSGDelegate {
 
 Check out the following docs for more on customising MessengerKit:
 
-- Customising an Existing Style
-- Creating a Custom Style 
+- [Customising an Existing Style](https://github.com/steve228uk/MessengerKit/wiki/Customising-an-Existing-Style)
+- [Creating a Custom Style](https://github.com/steve228uk/MessengerKit/wiki/Creating-a-Custom-Style)
 
 ---
 
