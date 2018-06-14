@@ -194,3 +194,5 @@ override var style: MSGMessengerStyle {
 ```
 
 With that done, your messenger should now take on your custom style!
+
+<img src="https://github.com/steve228uk/MessengerKit/blob/master/readme-resources/screenshots/custom.png" alt="MessengerKit Custom Style" width="300">
