@@ -87,6 +87,44 @@ Within our `CustomMessengerStyle` you'll also notice we've included a couple of 
 
 ## Creating a Custom `MSGCollectionView`
 
+If your design requires custom cell, header, or footer layouts then you'll need to subclass `MSGCollectionView` to achieve this. However, if you only wish to override one aspect of an existing design (say the cell design from `MSGImessageCollectionView`) then you can also subclass those classes too.
 
+```swift
+import UIKit
+import MessengerKit
+
+class CustomCollectionView: MSGImessageCollectionView {
+
+    override func registerCells() {
+        super.registerCells()
+        
+        register(UINib(nibName: "CustomOutgoingTextCell", bundle: nil), forCellWithReuseIdentifier: "outgoingText")
+        register(UINib(nibName: "CustomIncomingTextCell", bundle: nil), forCellWithReuseIdentifier: "incomingText")
+    }
+
+}
+```
+
+In this example we've subclassed `MSGImessageCollectionView` and overridden the `outgoingText` and `incomingText` cells with our own `UINib` for that identifier. Like any `UICollectionView` this replaces the previously registered cell with our new one.
+
+You can register any of the following cells:
+
+- `outgoingText`
+- `incomingText`
+- `outgoingEmoji`
+- `incomingEmoji`
+- `outgoingImage`
+- `incomingImage`
+- `outgoingVideo`
+- `incomingVideo`
+
+You can choose to register all cells or if you're only using one message type (e.g. text) then only that cell is required to be registered.
+
+The following reusable views can also be registered:
+
+- `outgoingHeader`
+- `incomingHeader`
+- `outgoingFooter`
+- `incomingFooter`
 
 ## Creating a Custom `MSGMessageCell`
