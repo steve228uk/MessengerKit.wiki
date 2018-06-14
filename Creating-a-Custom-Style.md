@@ -128,3 +128,69 @@ The following reusable views can also be registered:
 - `incomingFooter`
 
 ## Creating a Custom `MSGMessageCell`
+
+A cell registered with an `MSGCollectionView` must be a subclass of `MSGMessageCell`. This includes some extra sugar such as automatic setup of long-press and tap gestures that bubble up through to the `MSGDelegate`.
+
+However, what you choose to place into your cell and how you style it is entirely your domain. `MSGMessageCell` includes a number of properties that you can override, and with the help of a `didSet` mould the cell to fit your needs.
+
+Here's the `CustomTextCell` from the example app:
+
+```swift
+class CustomTextCell: MSGMessageCell {
+
+    @IBOutlet weak var bubble: CustomBubble!
+    
+    @IBOutlet weak var bubbleWidthConstraint: NSLayoutConstraint!
+    
+    @IBOutlet weak var avatarView: UIImageView?
+    
+    override open var message: MSGMessage? {
+        didSet {
+            guard let message = message,
+                case let MSGMessageBody.text(body) = message.body else { return }
+            
+            bubble.text = body
+            avatarView?.image = message.user.avatar
+        }
+    }
+    
+    override var style: MSGMessengerStyle? {
+        didSet {
+            guard let style = style as? CustomStyle, let message = message else { return }
+            bubble.layer.borderColor = message.user.isSender ? style.outgoingBorderColor.cgColor : style.incomingBorderColor.cgColor
+            bubble.linkTextAttributes[NSAttributedStringKey.underlineColor.rawValue] = style.outgoingLinkColor
+            bubble.linkTextAttributes[NSAttributedStringKey.foregroundColor.rawValue] = style.outgoingLinkColor
+            bubble.font = style.font
+            bubble.textColor = message.user.isSender ? style.outgoingTextColor : style.incomingTextColor
+        }
+    }
+    
+    override open func layoutSubviews() {
+        super.layoutSubviews()
+        let bubbleSize = bubble.calculatedSize(in: bounds.size)
+        bubbleWidthConstraint.constant = bubbleSize.width
+    }
+    
+    
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        avatarView?.layer.cornerRadius = 24
+        avatarView?.layer.masksToBounds = true
+    }
+    
+}
+```
+
+You'll notice that we use the `didSet` observer in both the `message` and `style` properties to correctly style and assign data to our cell.
+
+## Using Your Custom Style
+
+The last thing you'll need to do to use the custom style is override the `style` property on your `MSGMessengerViewController` subclass and return an instance of it.
+
+```swift
+override var style: MSGMessengerStyle {
+    return CustomStyle()
+}
+```
+
+With that done, your messenger should now take on your custom style!
