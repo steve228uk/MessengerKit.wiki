@@ -117,6 +117,8 @@ You can register any of the following cells:
 - `incomingImage`
 - `outgoingVideo`
 - `incomingVideo`
+- `outgoingCustom`
+- `incomingCustom`
 
 You can choose to register all cells or if you're only using one message type (e.g. text) then only that cell is required to be registered.
 
