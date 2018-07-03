@@ -141,8 +141,11 @@ The `body` is an `MSGMessageBody` which is an enum. This is because a message ca
 - `emoji(String)`
 - `image(UIImage)`
 - `video(String, UIImage)`
+- `custom(Any)`
 
 Each of these types are rendered in their own way using separate cells so it's important to select the right case for the message you wish to display. 
+
+> Note: the `custom(Any)` case is not used by any of the included themes by default. Either register the `customOutgoing` and `customIncoming` cells or create your own style that handles this.
 
 Finally, here's how you would construct an `MSGMessage`.
 
