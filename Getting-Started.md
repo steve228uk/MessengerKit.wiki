@@ -328,4 +328,4 @@ Check out the following docs for more on customising MessengerKit:
 
 ---
 
-> If you haven't already, check out the [example project](https://github.com/steve228uk/MessengerKit/tree/master/Messenger) that demonstates the default usage of MessengerKit.
+> If you haven't already, check out the [example project](https://github.com/steve228uk/MessengerKit/tree/master/Example) that demonstates the default usage of MessengerKit.
